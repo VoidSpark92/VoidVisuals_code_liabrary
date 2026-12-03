@@ -19,12 +19,13 @@ function initUI() {
     </main>
 
     <div id="sandboxModal" class="modal-overlay">
-      <div class="modal-box">
+      <div class="modal-box" style="max-width: 720px;">
         <div class="modal-header">
           <h3 id="sandboxTitle" style="color:#38bdf8;">⚡ Live Sandbox Preview</h3>
           <button class="modal-close" id="closeSandboxBtn">&times;</button>
         </div>
         <div id="terminalScreen" class="terminal-window"></div>
+        <iframe id="visualCanvasFrame" style="display:none; width:100%; height:400px; border:1px solid #1e293b; border-radius:10px; background:#050811;"></iframe>
       </div>
     </div>
 
@@ -41,7 +42,7 @@ function initUI() {
           </div>
           <div class="form-group">
             <label>Title</label>
-            <input type="text" id="snippetTitle" placeholder="e.g. Radix Sort" required>
+            <input type="text" id="snippetTitle" placeholder="e.g. Cursor Following Snake" required>
           </div>
           <div class="form-group">
             <label>Category</label>
@@ -64,7 +65,11 @@ function initUI() {
             <textarea id="snippetCode" placeholder="#include <iostream>..." required></textarea>
           </div>
           <div class="form-group">
-            <label>Expected Console Output</label>
+            <label>Live Visual Demo HTML/JS (Optional - For Interactive Canvas)</label>
+            <textarea id="snippetDemoHtml" placeholder="Paste <canvas> + <script> here if it has visual animation..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Text Console Output (If no visual demo)</label>
             <input type="text" id="snippetOutput" placeholder="Process finished with exit code 0.">
           </div>
           <button type="submit" id="publishSubmitBtn" class="btn-primary" style="width:100%;margin-top:8px;">Publish Live to Everyone</button>
@@ -78,7 +83,7 @@ function initUI() {
   document.getElementById('snippetSearch').addEventListener('input', filterCards);
   document.getElementById('openAdminBtn').addEventListener('click', openAdminModal);
   document.getElementById('closeAdminBtn').addEventListener('click', () => document.getElementById('adminModal').style.display = 'none');
-  document.getElementById('closeSandboxBtn').addEventListener('click', () => document.getElementById('sandboxModal').style.display = 'none');
+  document.getElementById('closeSandboxBtn').addEventListener('click', closeSandbox);
   document.getElementById('adminForm').addEventListener('submit', handleAdminSubmit);
 
   loadSnippets();
@@ -142,14 +147,34 @@ window.copySnippet = function(id) {
 window.runSnippet = function(id) {
   const item = globalSnippets.find(x => x.id === id);
   if (!item) return;
-  document.getElementById('sandboxTitle').innerText = `⚡ Sandbox: ${item.title}`;
+
+  const modal = document.getElementById('sandboxModal');
   const term = document.getElementById('terminalScreen');
-  term.innerText = "[Compiling & Executing C++ Engine...]\n\n";
-  document.getElementById('sandboxModal').style.display = 'flex';
-  setTimeout(() => {
-    term.innerText += (item.output || "Process finished with exit code 0.");
-  }, 300);
+  const frame = document.getElementById('visualCanvasFrame');
+
+  document.getElementById('sandboxTitle').innerText = `⚡ Live Engine: ${item.title}`;
+  modal.style.display = 'flex';
+
+  // Agar snippet me visual game/animation code hai toh live canvas chalao
+  if (item.demoHtml && item.demoHtml.trim() !== "") {
+    term.style.display = 'none';
+    frame.style.display = 'block';
+    frame.srcdoc = item.demoHtml;
+  } else {
+    frame.style.display = 'none';
+    frame.srcdoc = "";
+    term.style.display = 'block';
+    term.innerText = "[Compiling & Executing C++ Engine...]\n\n";
+    setTimeout(() => {
+      term.innerText += (item.output || "Process finished with exit code 0.");
+    }, 300);
+  }
 };
+
+function closeSandbox() {
+  document.getElementById('sandboxModal').style.display = 'none';
+  document.getElementById('visualCanvasFrame').srcdoc = "";
+}
 
 function openAdminModal() {
   const saved = localStorage.getItem('vv_admin_token');
@@ -173,6 +198,7 @@ async function handleAdminSubmit(e) {
     category: document.getElementById('snippetCategory').value,
     desc: document.getElementById('snippetDesc').value.trim(),
     code: document.getElementById('snippetCode').value,
+    demoHtml: document.getElementById('snippetDemoHtml').value,
     output: document.getElementById('snippetOutput').value.trim() || "Process finished with exit code 0."
   };
 
