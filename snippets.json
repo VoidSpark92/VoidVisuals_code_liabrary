@@ -1,5 +1,14 @@
 [
   {
+    "id": "CPP_1796283837076",
+    "title": "Interactive Cursor-Following Snake (IK Spine)",
+    "category": "Algorithms",
+    "desc": "Move your mouse inside the sandbox! Real-time inverse kinematics procedural snake.",
+    "code": "#include <iostream>\n#include <vector>\n#include <cmath>\n\nstruct Vec2 { float x, y; };\n\n// Procedural Spine Follow Logic\nvoid updateSnake(std::vector<Vec2>& body, Vec2 target, float dist) {\n    body[0].x += (target.x - body[0].x) * 0.18f;\n    body[0].y += (target.y - body[0].y) * 0.18f;\n    for (size_t i = 1; i < body.size(); ++i) {\n        float dx = body[i].x - body[i-1].x;\n        float dy = body[i].y - body[i-1].y;\n        float angle = std::atan2(dy, dx);\n        body[i].x = body[i-1].x + std::cos(angle) * dist;\n        body[i].y = body[i-1].y + std::sin(angle) * dist;\n    }\n}",
+    "demoHtml": "<body style=\"margin:0;overflow:hidden;background:#050811;cursor:crosshair;\">\n<div style=\"position:fixed;top:10px;left:12px;color:#38bdf8;font-family:monospace;font-size:12px;pointer-events:none;\">Move cursor to control snake</div>\n<canvas id=\"c\"></canvas>\n<script>\nconst c = document.getElementById('c'), ctx = c.getContext('2d');\nc.width = innerWidth; c.height = innerHeight;\nconst segs = Array.from({length: 32}, (_, i) => ({x: c.width/2, y: c.height/2, r: Math.max(3, 15 - i * 0.35)}));\nlet mouse = {x: c.width/2, y: c.height/2};\nonmousemove = e => { mouse.x = e.clientX; mouse.y = e.clientY; };\nontouchmove = e => { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; };\n\nfunction loop() {\n  ctx.fillStyle = 'rgba(5, 8, 17, 0.35)';\n  ctx.fillRect(0, 0, c.width, c.height);\n  segs[0].x += (mouse.x - segs[0].x) * 0.18;\n  segs[0].y += (mouse.y - segs[0].y) * 0.18;\n  for (let i = 1; i < segs.length; i++) {\n    const dx = segs[i].x - segs[i-1].x, dy = segs[i].y - segs[i-1].y;\n    const angle = Math.atan2(dy, dx);\n    segs[i].x = segs[i-1].x + Math.cos(angle) * 11;\n    segs[i].y = segs[i-1].y + Math.sin(angle) * 11;\n  }\n  for (let i = segs.length - 1; i >= 0; i--) {\n    ctx.beginPath();\n    ctx.arc(segs[i].x, segs[i].y, segs[i].r, 0, Math.PI * 2);\n    ctx.fillStyle = i === 0 ? '#ffffff' : `hsl(${195 + i * 2.5}, 95%, 55%)`;\n    ctx.fill();\n  }\n  requestAnimationFrame(loop);\n}\nloop();\n</script>\n</body>",
+    "output": "Process finished with exit code 0."
+  },
+  {
     "id": "CPP_1796283531610",
     "title": "Procedural Snake Cursor Follow (IK Spine)",
     "category": "Algorithms",
