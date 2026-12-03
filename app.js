@@ -8,7 +8,20 @@ function initUI() {
   const root = document.getElementById('app');
   root.innerHTML = `
     <header>
-      <div class="brand">&lt;/VoidVisuals&gt; <span>Engine v2.4</span></div>
+      <div class="brand">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="36" height="36" rx="9" fill="url(#vv_grad)" fill-opacity="0.16" stroke="url(#vv_grad)" stroke-width="1.6"/>
+          <path d="M10.5 11.5L18 24.5L25.5 11.5" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M14.5 11.5L18 18L21.5 11.5" stroke="#f8fafc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="vv_grad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#38bdf8"/>
+              <stop offset="1" stop-color="#818cf8"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        &lt;/VoidVisuals&gt; <span>Engine v2.4</span>
+      </div>
       <button class="btn-primary" id="openAdminBtn">+ Add Snippet (Admin)</button>
     </header>
     <main>
@@ -155,7 +168,6 @@ window.runSnippet = function(id) {
   document.getElementById('sandboxTitle').innerText = `⚡ Live Engine: ${item.title}`;
   modal.style.display = 'flex';
 
-  // Agar snippet me visual game/animation code hai toh live canvas chalao
   if (item.demoHtml && item.demoHtml.trim() !== "") {
     term.style.display = 'none';
     frame.style.display = 'block';
