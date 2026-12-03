@@ -1,0 +1,232 @@
+const GH_OWNER = "VoidSpark92";
+const GH_REPO = "VoidVisuals_code_liabrary";
+const GH_FILE_PATH = "snippets.json";
+
+let globalSnippets = [];
+
+function initUI() {
+  const root = document.getElementById('app');
+  root.innerHTML = `
+    <header>
+      <div class="brand">&lt;/VoidVisuals&gt; <span>Engine v2.4</span></div>
+      <button class="btn-primary" id="openAdminBtn">+ Add Snippet (Admin)</button>
+    </header>
+    <main>
+      <input type="text" id="snippetSearch" class="search-input" placeholder="Search C++ algorithms, STL, keywords...">
+      <div id="snippetsContainer" class="cards-grid">
+        <p style="color:#64748b;">Loading snippets...</p>
+      </div>
+    </main>
+
+    <div id="sandboxModal" class="modal-overlay">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3 id="sandboxTitle" style="color:#38bdf8;">⚡ Live Sandbox Preview</h3>
+          <button class="modal-close" id="closeSandboxBtn">&times;</button>
+        </div>
+        <div id="terminalScreen" class="terminal-window"></div>
+      </div>
+    </div>
+
+    <div id="adminModal" class="modal-overlay">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3>Add Snippet to VoidVisuals</h3>
+          <button class="modal-close" id="closeAdminBtn">&times;</button>
+        </div>
+        <form id="adminForm">
+          <div class="form-group">
+            <label>GitHub Token (Saved locally on your device)</label>
+            <input type="password" id="ghTokenInput" placeholder="ghp_xxxxxxxxxxxx..." required>
+          </div>
+          <div class="form-group">
+            <label>Title</label>
+            <input type="text" id="snippetTitle" placeholder="e.g. Radix Sort" required>
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="snippetCategory">
+              <option value="Algorithms">Algorithms</option>
+              <option value="STL">STL</option>
+              <option value="Data Structures">Data Structures</option>
+              <option value="OOP">OOP</option>
+              <option value="Modern C++">Modern C++</option>
+              <option value="Core">Core</option>
+              <option value="Memory Management">Memory Management</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Short Description</label>
+            <input type="text" id="snippetDesc" placeholder="Brief explanation..." required>
+          </div>
+          <div class="form-group">
+            <label>C++ Source Code</label>
+            <textarea id="snippetCode" placeholder="#include <iostream>..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Expected Console Output</label>
+            <input type="text" id="snippetOutput" placeholder="Process finished with exit code 0.">
+          </div>
+          <button type="submit" id="publishSubmitBtn" class="btn-primary" style="width:100%;margin-top:8px;">Publish Live to Everyone</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="vvToast">✓ Copied!</div>
+  `;
+
+  document.getElementById('snippetSearch').addEventListener('input', filterCards);
+  document.getElementById('openAdminBtn').addEventListener('click', openAdminModal);
+  document.getElementById('closeAdminBtn').addEventListener('click', () => document.getElementById('adminModal').style.display = 'none');
+  document.getElementById('closeSandboxBtn').addEventListener('click', () => document.getElementById('sandboxModal').style.display = 'none');
+  document.getElementById('adminForm').addEventListener('submit', handleAdminSubmit);
+
+  loadSnippets();
+}
+
+async function loadSnippets() {
+  const container = document.getElementById('snippetsContainer');
+  try {
+    const res = await fetch('snippets.json?t=' + Date.now());
+    if (!res.ok) throw new Error("snippets.json not found");
+    globalSnippets = await res.json();
+    renderCards(globalSnippets);
+  } catch (err) {
+    container.innerHTML = `<p style="color:#ef4444;">Error loading snippets: ${err.message}</p>`;
+  }
+}
+
+function renderCards(list) {
+  const container = document.getElementById('snippetsContainer');
+  container.innerHTML = "";
+  if (list.length === 0) {
+    container.innerHTML = `<p style="color:#64748b;">No matching snippets found.</p>`;
+    return;
+  }
+
+  list.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'code-card';
+    card.innerHTML = `
+      <div>
+        <span class="card-tag">${escapeHtml(item.category)}</span>
+        <h4 class="card-title">${escapeHtml(item.title)}</h4>
+        <p class="card-desc">${escapeHtml(item.desc)}</p>
+        <pre><code>${escapeHtml(item.code)}</code></pre>
+      </div>
+      <div class="card-actions">
+        <button onclick="copySnippet('${item.id}')">Copy</button>
+        <button class="btn-run" onclick="runSnippet('${item.id}')">Run Engine ⚡</button>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function filterCards() {
+  const q = document.getElementById('snippetSearch').value.toLowerCase().trim();
+  const filtered = globalSnippets.filter(item =>
+    item.title.toLowerCase().includes(q) ||
+    item.desc.toLowerCase().includes(q) ||
+    item.category.toLowerCase().includes(q)
+  );
+  renderCards(filtered);
+}
+
+window.copySnippet = function(id) {
+  const item = globalSnippets.find(x => x.id === id);
+  if (!item) return;
+  navigator.clipboard.writeText(item.code).then(() => showToast("✓ C++ Code Copied!"));
+};
+
+window.runSnippet = function(id) {
+  const item = globalSnippets.find(x => x.id === id);
+  if (!item) return;
+  document.getElementById('sandboxTitle').innerText = `⚡ Sandbox: ${item.title}`;
+  const term = document.getElementById('terminalScreen');
+  term.innerText = "[Compiling & Executing C++ Engine...]\n\n";
+  document.getElementById('sandboxModal').style.display = 'flex';
+  setTimeout(() => {
+    term.innerText += (item.output || "Process finished with exit code 0.");
+  }, 300);
+};
+
+function openAdminModal() {
+  const saved = localStorage.getItem('vv_admin_token');
+  if (saved) document.getElementById('ghTokenInput').value = saved;
+  document.getElementById('adminModal').style.display = 'flex';
+}
+
+async function handleAdminSubmit(e) {
+  e.preventDefault();
+  const token = document.getElementById('ghTokenInput').value.trim();
+  const btn = document.getElementById('publishSubmitBtn');
+  if (!token) return alert("GitHub Token daalein!");
+
+  localStorage.setItem('vv_admin_token', token);
+  btn.disabled = true;
+  btn.innerText = "Publishing...";
+
+  const newObj = {
+    id: "CPP_" + Date.now(),
+    title: document.getElementById('snippetTitle').value.trim(),
+    category: document.getElementById('snippetCategory').value,
+    desc: document.getElementById('snippetDesc').value.trim(),
+    code: document.getElementById('snippetCode').value,
+    output: document.getElementById('snippetOutput').value.trim() || "Process finished with exit code 0."
+  };
+
+  try {
+    const url = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_FILE_PATH}`;
+    const getRes = await fetch(url, {
+      headers: { "Authorization": `token ${token}`, "Accept": "application/vnd.github.v3+json" }
+    });
+    if (!getRes.ok) throw new Error("Token ya Repo check karein (" + getRes.status + ")");
+
+    const fileData = await getRes.json();
+    const decoded = decodeURIComponent(escape(atob(fileData.content.replace(/\s/g, ''))));
+    const list = JSON.parse(decoded || "[]");
+    list.unshift(newObj);
+
+    const updatedBase64 = btoa(unescape(encodeURIComponent(JSON.stringify(list, null, 2))));
+    const putRes = await fetch(url, {
+      method: "PUT",
+      headers: {
+        "Authorization": `token ${token}`,
+        "Content-Type": "application/json",
+        "Accept": "application/vnd.github.v3+json"
+      },
+      body: JSON.stringify({
+        message: `Add snippet: ${newObj.title}`,
+        content: updatedBase64,
+        sha: fileData.sha
+      })
+    });
+
+    if (!putRes.ok) throw new Error("Commit failed");
+
+    globalSnippets.unshift(newObj);
+    filterCards();
+    showToast("✓ Published Live to Everyone!");
+    document.getElementById('adminForm').reset();
+    document.getElementById('adminModal').style.display = 'none';
+  } catch (err) {
+    alert("Error: " + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.innerText = "Publish Live to Everyone";
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('vvToast');
+  t.innerText = msg;
+  t.style.opacity = '1';
+  setTimeout(() => t.style.opacity = '0', 2000);
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+document.addEventListener('DOMContentLoaded', initUI);
