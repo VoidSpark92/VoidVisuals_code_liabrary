@@ -5,12 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VoidVisuals // Next-Gen C++ Engine</title>
   
-  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Highlight.js for Real VS Code Syntax Colors -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/cpp.min.js"></script>
@@ -45,7 +43,6 @@
       flex-direction: column;
     }
 
-    /* Glassmorphic Header */
     header {
       background: rgba(5, 8, 17, 0.78);
       backdrop-filter: blur(16px);
@@ -103,8 +100,11 @@
       transform: translateY(-2px);
       box-shadow: 0 8px 28px rgba(56, 189, 248, 0.5);
     }
+    .btn-glow:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
 
-    /* Hero Banner */
     .hero-section {
       max-width: 1240px;
       width: 100%;
@@ -155,7 +155,6 @@
       padding: 16px 24px 60px;
     }
 
-    /* Search & Filter Pills */
     .controls-bar {
       display: flex;
       flex-direction: column;
@@ -188,7 +187,6 @@
       outline: none;
       font-size: 0.95rem;
       transition: all 0.2s ease;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
     }
     .search-input:focus {
       border-color: var(--accent-cyan);
@@ -222,7 +220,6 @@
       color: var(--accent-cyan);
     }
 
-    /* Bento Cards Grid */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(370px, 1fr));
@@ -244,23 +241,10 @@
       overflow: hidden;
     }
 
-    .code-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--accent-cyan), var(--accent-indigo), transparent);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
     .code-card:hover {
       transform: translateY(-5px);
       border-color: var(--border-glow);
       box-shadow: 0 20px 40px -15px rgba(2, 132, 199, 0.25);
-    }
-    .code-card:hover::before {
-      opacity: 1;
     }
 
     .card-top {
@@ -275,4 +259,380 @@
       color: var(--accent-indigo);
       border: 1px solid rgba(129, 140, 248, 0.25);
       font-family: 'JetBrains Mono', monospace;
-      font-size:
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .card-lang {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .card-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .code-container {
+      background: #070b14;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .code-header-dots {
+      background: rgba(255, 255, 255, 0.02);
+      padding: 8px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      gap: 6px;
+    }
+    .code-header-dots span {
+      width: 9px; height: 9px; border-radius: 50%;
+    }
+    .dot-r { background: #ef4444; opacity: 0.7; }
+    .dot-y { background: #f59e0b; opacity: 0.7; }
+    .dot-g { background: #10b981; opacity: 0.7; }
+
+    pre {
+      margin: 0;
+      padding: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      max-height: 195px;
+      background: transparent !important;
+    }
+
+    pre code {
+      font-family: 'JetBrains Mono', monospace !important;
+      background: transparent !important;
+      padding: 0 !important;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 10px;
+    }
+
+    .btn-card {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-copy {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+    }
+    .btn-copy:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-run {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border: none;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: #0b1120;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 600px;
+      padding: 26px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .modal-close {
+      background: rgba(255,255,255,0.06);
+      border: none;
+      color: var(--text-muted);
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin-bottom: 5px;
+    }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      background: #050811;
+      border: 1px solid #1e293b;
+      color: #fff;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      outline: none;
+    }
+    .form-group textarea { height: 115px; font-family: 'JetBrains Mono', monospace; }
+
+    .terminal-shell {
+      background: #04070d;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .terminal-bar {
+      background: #0f172a;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .terminal-bar span { width: 10px; height: 10px; border-radius: 50%; }
+    .terminal-title-text {
+      margin-left: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .terminal-window {
+      padding: 18px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: #34d399;
+      min-height: 190px;
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+
+    #vvToast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 10000;
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      box-shadow: 0 10px 30px rgba(2, 132, 199, 0.45);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 14px 18px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .hero-text h1 { font-size: 1.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-logo">&lt;/VoidVisuals&gt;</div>
+      <span class="version-badge">v3.0 NEON</span>
+    </div>
+    <button class="btn-glow" onclick="openAdminModal()">+ Add Snippet</button>
+  </header>
+
+  <section class="hero-section">
+    <div class="hero-text">
+      <h1>C++ Architecture & Algorithms</h1>
+      <p>Curated production-ready snippets, STL patterns, and interactive sandbox execution.</p>
+    </div>
+    <div class="stats-pill">
+      <span class="stats-dot"></span>
+      <span id="snippetCounter">Loading Snippets...</span>
+    </div>
+  </section>
+
+  <main>
+    <div class="controls-bar">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="snippetSearch" class="search-input" placeholder="Search algorithms, STL containers, memory pointers..." oninput="applyFilters()">
+      </div>
+
+      <div class="category-pills" id="categoryPills">
+        <button class="pill-btn active" onclick="selectCategory('all', this)">All Snippets</button>
+        <button class="pill-btn" onclick="selectCategory('Algorithms', this)">Algorithms</button>
+        <button class="pill-btn" onclick="selectCategory('STL', this)">STL</button>
+        <button class="pill-btn" onclick="selectCategory('Data Structures', this)">Data Structures</button>
+        <button class="pill-btn" onclick="selectCategory('OOP', this)">OOP</button>
+        <button class="pill-btn" onclick="selectCategory('Core', this)">Core</button>
+        <button class="pill-btn" onclick="selectCategory('Modern C++', this)">Modern C++</button>
+        <button class="pill-btn" onclick="selectCategory('Memory Management', this)">Memory</button>
+      </div>
+    </div>
+
+    <div id="snippetsContainer" class="cards-grid">
+      <p style="color:#64748b;">Initializing VoidVisuals Engine...</p>
+    </div>
+  </main>
+
+  <div id="sandboxModal" class="modal-overlay" onclick="if(event.target === this) closeSandboxModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="sandboxTitle" style="color: #38bdf8; font-size: 1.05rem;">⚡ Live Sandbox Preview</h3>
+        <button class="modal-close" onclick="closeSandboxModal()">&times;</button>
+      </div>
+      <div class="terminal-shell">
+        <div class="terminal-bar">
+          <span class="dot-r"></span>
+          <span class="dot-y"></span>
+          <span class="dot-g"></span>
+          <div class="terminal-title-text">gcc-14.2 — zsh — &lt;/VoidSpark92&gt;</div>
+        </div>
+        <div id="terminalScreen" class="terminal-window"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="adminModal" class="modal-overlay" onclick="if(event.target === this) closeAdminModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Publish Live to VoidVisuals</h3>
+        <button class="modal-close" onclick="closeAdminModal()">&times;</button>
+      </div>
+      <form id="adminForm" onsubmit="handleAdminSubmit(event)">
+        <div class="form-group">
+          <label>Admin GitHub Token (Saved locally on your device only)</label>
+          <input type="password" id="ghTokenInput" placeholder="ghp_xxxxxxxxxxxx..." required>
+        </div>
+        <div class="form-group">
+          <label>Snippet Title</label>
+          <input type="text" id="snippetTitle" placeholder="e.g. Dijkstra Shortest Path" required>
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="snippetCategory">
+            <option value="Algorithms">Algorithms</option>
+            <option value="STL">STL</option>
+            <option value="Data Structures">Data Structures</option>
+            <option value="OOP">OOP</option>
+            <option value="Core">Core</option>
+            <option value="Modern C++">Modern C++</option>
+            <option value="Memory Management">Memory Management</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Short Description</label>
+          <input type="text" id="snippetDesc" placeholder="Brief technical overview..." required>
+        </div>
+        <div class="form-group">
+          <label>C++ Source Code</label>
+          <textarea id="snippetCode" placeholder="#include <iostream>..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Expected Terminal Output</label>
+          <input type="text" id="snippetOutput" placeholder="e.g. Process finished with exit code 0.">
+        </div>
+        <button type="submit" id="publishSubmitBtn" class="btn-glow" style="width: 100%; margin-top: 8px;">🚀 Publish Live to Everyone</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="vvToast">✓ Copied to clipboard!</div>
+
+  <script>
+    const GH_OWNER = "VoidSpark92";
+    const GH_REPO = "VoidVisuals_code_liabrary";
+    const GH_FILE_PATH = "snippets.json";
+
+    let globalSnippets = [];
+    let currentCategory = 'all';
+
+    async function loadSnippets() {
+      const container = document.getElementById('snippetsContainer');
+      const counter = document.getElementById('snippetCounter');
+      try {
+        const res = await fetch('snippets.json?t=' + Date.now());
+        if (!res.ok) throw new Error("snippets.json not found");
+        globalSnippets = await res.json();
+        counter.innerText = `${globalSnippets.length} Modules Active`;
+        renderCards(globalSnippets);
+      } catch (err) {
+        container.innerHTML = `<p style="color:#ef4444;">Failed to load snippets: ${err.message}</p>`;
+        counter.innerText = "Offline";
+      }
+    }
+
+    function renderCards(list) {
+      const container = document.getElementById('snippetsContainer');
+      container.innerHTML = "";
+
+      if (list.length === 0) {
+        container.innerHTML = `<p style="color:#64748b;">No matching C++ snippets found.</p>`;
+        return;
+      }
+
+      list.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'code-card';
+
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <span class="card-tag">${item.category}</span>
+              <span class="card-lang">C++20</span>
+            </div>
+            <h4 class="card-title">${item.title}</h4>
+            <p class="card-desc">${item.desc}</p>
+            <div class="code-container">
+              <div class="code-header-dots">
+                <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+              </div>
+              <pre><code class="language-cpp">${escapeHtml(item.code)}</code></pre>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-card btn-copy" onclick="copySnippetCode('${item.id}')">📋 Copy</button>
+            <button class="btn-card btn-run" onclick="runSandbox('${item.id}')">⚡ Run Engine</button>
+          </div>
