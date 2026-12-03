@@ -1,5 +1,13 @@
 [
   {
+    "id": "CPP_1796283531610",
+    "title": "Procedural Snake Cursor Follow (IK Spine)",
+    "category": "Algorithms",
+    "desc": "Distance-constrained inverse kinematics spine logic used in Slither-style cursor-following snakes.",
+    "code": "#include <iostream>\n#include <vector>\n#include <cmath>\n\nstruct Vec2 {\n    float x, y;\n};\n\nclass ProceduralSnake {\n    std::vector<Vec2> body;\n    float segDist;\n\npublic:\n    ProceduralSnake(int length, float dist) : segDist(dist) {\n        for (int i = 0; i < length; ++i)\n            body.push_back({i * dist, 0.0f});\n    }\n\n    void followTarget(Vec2 cursor) {\n        body[0] = cursor; // Head follows cursor\n        for (size_t i = 1; i < body.size(); ++i) {\n            float dx = body[i].x - body[i - 1].x;\n            float dy = body[i].y - body[i - 1].y;\n            float len = std::hypot(dx, dy);\n            if (len > 0.001f) {\n                body[i].x = body[i - 1].x + (dx / len) * segDist;\n                body[i].y = body[i - 1].y + (dy / len) * segDist;\n            }\n        }\n    }\n\n    void printSpine() const {\n        for (size_t i = 0; i < body.size(); ++i)\n            std::cout << \"Seg[\" << i << \"]: (\" << body[i].x << \", \" << body[i].y << \")\\n\";\n    }\n};\n\nint main() {\n    ProceduralSnake snake(4, 10.0f);\n    snake.followTarget({25.0f, 15.0f});\n    snake.printSpine();\n    return 0;\n}",
+    "output": "Seg[0]: (25, 15) Seg[1]: (16.4251, 9.85504) Seg[2]: (14.432, 0.0556822) Seg[3]: (22.6414, -5.65424)  Process finished with exit code 0."
+  },
+  {
     "id": "CPP_1796283410757",
     "title": "Dijkstra Shortest Path",
     "category": "Algorithms",
