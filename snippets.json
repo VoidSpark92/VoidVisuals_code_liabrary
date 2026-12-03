@@ -1,5 +1,13 @@
 [
   {
+    "id": "CPP_1796283410757",
+    "title": "Dijkstra Shortest Path",
+    "category": "Algorithms",
+    "desc": "Finds shortest paths from a source node in a weighted graph using std::priority_queue.",
+    "code": "#include <iostream>\n#include <vector>\n#include <queue>\n\nusing namespace std;\n\nvoid dijkstra(int start, int n, vector<vector<pair<int, int>>>& adj) {\n    vector<int> dist(n, 1e9);\n    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<>> pq;\n    dist[start] = 0;\n    pq.push({0, start});\n\n    while (!pq.empty()) {\n        auto [d, u] = pq.top();\n        pq.pop();\n        if (d > dist[u]) continue;\n\n        for (auto [v, w] : adj[u]) {\n            if (dist[u] + w < dist[v]) {\n                dist[v] = dist[u] + w;\n                pq.push({dist[v], v});\n            }\n        }\n    }\n\n    for (int i = 0; i < n; i++)\n        cout << \"Node \" << i << \" -> Distance: \" << dist[i] << \"\\n\";\n}\n\nint main() {\n    vector<vector<pair<int, int>>> adj(4);\n    adj[0].push_back({1, 4});\n    adj[0].push_back({2, 1});\n    adj[2].push_back({1, 2});\n    adj[1].push_back({3, 1});\n    dijkstra(0, 4, adj);\n    return 0;\n}",
+    "output": "Node 0 -> Distance: 0 Node 1 -> Distance: 3 Node 2 -> Distance: 1 Node 3 -> Distance: 4  Process finished with exit code 0."
+  },
+  {
     "id": "CPP_ALGO_TWO_POINTER_REV",
     "title": "In-Place String Reversal",
     "category": "Algorithms",
